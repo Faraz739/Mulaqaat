@@ -8,9 +8,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Optional OpenAI-compatible client setup
-API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
-BASE_URL = os.getenv("OPENAI_BASE_URL", "").strip() or None
-MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip()
+API_KEY = st.secrets.get("OPENAI_API_KEY", os.getenv("OPENAI_API_KEY", "")).strip()
+BASE_URL = st.secrets.get("OPENAI_BASE_URL", os.getenv("OPENAI_BASE_URL", "")).strip() or None
+MODEL_NAME = st.secrets.get("OPENAI_MODEL", os.getenv("OPENAI_MODEL", "gpt-4o-mini")).strip()
 
 client = None
 if API_KEY:
